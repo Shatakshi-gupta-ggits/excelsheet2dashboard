@@ -13,10 +13,10 @@ serve(async (req) => {
 
   try {
     const { data, columns } = await req.json();
-    const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
+    const PROJECT_API_KEY = Deno.env.get('PROJECT_API_KEY') || Deno.env.get('LOVABLE_API_KEY');
 
-    if (!LOVABLE_API_KEY) {
-      throw new Error('LOVABLE_API_KEY is not configured');
+    if (!PROJECT_API_KEY) {
+      throw new Error('PROJECT_API_KEY is not configured');
     }
 
     // Analyze the data structure
@@ -62,7 +62,7 @@ Respond in JSON format with structure:
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${LOVABLE_API_KEY}`,
+        'Authorization': `Bearer ${PROJECT_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -86,7 +86,7 @@ Respond in JSON format with structure:
       }
       if (response.status === 402) {
         return new Response(
-          JSON.stringify({ error: 'Payment required, please add funds to your Lovable AI workspace.' }), 
+          JSON.stringify({ error: 'Payment required, please add funds to your AI workspace.' }), 
           { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
         );
       }
